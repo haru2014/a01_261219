@@ -2,6 +2,22 @@
 
 [미션 개요](a01_미션_개요.txt)를 기준으로 순수 HTML, CSS, JavaScript로 반응형 자기소개 사이트를 만들고 GitHub Pages에 배포한다. 각 기능은 **이벤트 → 상태 변경 → 화면 업데이트**가 코드에서 드러나도록 작성한다. 현재 폴더 `a01_261219`를 로컬 Git 저장소 루트로 사용한다.
 
+## 구현 전 준비
+
+| 항목 | 확인한 상태와 필요한 작업 |
+| --- | --- |
+| Git과 GitHub | 로컬 `main`이 `origin/main`을 추적하고 원격 주소는 `haru2014/a01_261219`로 설정되어 있다. |
+| 개발 도구 | VS Code와 Chrome 설치를 확인했다. VS Code 기본 확장 목록을 기준으로 Live Server(`ritwickdey.LiveServer`) 설치가 남아 있다. 첫 `index.html`을 만들면 Live Server로 열어 Chrome에서 미리 본다. [Live Server 확장](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) |
+| GitHub 프로젝트 | `haru2014`가 보여주려는 본인 계정이면 그 아이디를 Projects API 요청과 Footer 프로필 링크에 사용한다. 정상 목록을 확인할 때 이 계정의 공개 저장소를 사용한다. [GitHub 사용자 저장소 API](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user) |
+| 배포 권한 | 배포 단계에서 해당 저장소의 Pages 설정 권한과 공개 범위를 확인한다. GitHub Free에서 Pages를 배포할 때는 공개 저장소가 필요하다. [GitHub Pages 지원 요금제](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) |
+
+화면에 넣을 자료는 아래 항목을 준비한다. 화면 골격은 임시 문구와 이미지로 시작하고 공개 전에 실제 자료로 교체할 수 있다.
+
+- **이름과 소개**에 표시 이름 또는 닉네임, Hero 한 줄 소개, About에 넣을 관심 분야나 작업 경험을 준비한다. 소개는 키워드로 시작해도 된다.
+- **기술 목록**에는 실제 사용하거나 학습한 기술을 적는다.
+- **프로필 이미지**는 공개할 수 있는 사진이나 아바타 한 장을 고른다.
+- **소셜 링크**는 GitHub 프로필을 기본으로 쓰고, 블로그나 LinkedIn은 공개할 링크가 있으면 추가한다.
+
 ## 화면 구성
 
 | 영역 | 내용과 동작 |
@@ -13,8 +29,6 @@
 | Projects | GitHub 공개 저장소를 카드로 표시한다. 카드에 저장소 이름, 설명, 언어, 별 수, 저장소 링크를 담는다. |
 | Contact | 이름, 이메일, 메시지를 입력받고 각 필드 근처에 검증 결과를 표시한다. |
 | Footer | 저작권과 공개할 소셜 링크를 표시한다. |
-
-콘텐츠를 확정할 때 필요한 항목은 표시 이름, 한 줄 소개와 자기소개, 기술 목록, 프로필 이미지, GitHub 아이디, 공개할 소셜 링크다. GitHub 아이디를 확정하면 API와 프로필 링크에 적용한다.
 
 ## 목표 파일 구조
 
@@ -42,7 +56,7 @@ a01_261219/
 
 | 순서 | 작업과 완료 기준 | 커밋 메시지 예시 |
 | --- | --- | --- |
-| 1. 시작 | 이 폴더에서 `git init -b main`으로 초기화하고 개요와 계획을 기록한다. VS Code에 Live Server 개발 환경을 준비한다. | `docs: add mission brief and plan` |
+| 1. 시작 | 로컬 Git과 GitHub 연결을 확인했다. VS Code에 Live Server 개발 환경을 준비한다. | `docs: add mission brief and plan` |
 | 2. HTML 골격 | `header`, `nav`, `main`, `section`, `article`, `footer`로 구조를 잡는다. 섹션 앵커, 이미지 `alt`, 폼 `label`의 `for`와 입력 `id` 연결을 확인한다. | `feat: build semantic portfolio markup` |
 | 3. 반응형 CSS | `:root`에 색상·폰트·간격 변수를 두고 `[data-theme="dark"]`에서 테마 색을 재정의한다. 모바일을 기본으로 `768px`, `1024px`에서 배치를 조정한다. 네비게이션에는 Flexbox, Projects에는 `auto-fit`과 `minmax()`를 적용한 Grid를 사용한다. 버튼·카드의 호버 전환 효과와 카드 그림자를 적용한다. | `feat: style responsive portfolio layout` |
 | 4. 화면 상호작용 | 햄버거, 앵커 이동, 헤더 스타일 변경, 상단 이동, 테마 저장, 스크롤 애니메이션을 동작시킨다. | `feat: add theme, menu and scroll interactions` |
@@ -81,7 +95,7 @@ a01_261219/
 1. **화면과 상호작용**을 최신 Chrome에서 확인한다. `375px`, `768px`, `1024px`, `1440px`와 각 브레이크포인트 직전에서 메뉴와 카드 폭을 확인한다. 모바일 메뉴 선택 후 닫힘, 테마 전환 후 새로고침, `59/60px`과 `299/300px`에서 상태 변화, 앵커와 상단 이동을 확인한다.
 2. **API**는 본인 계정의 성공 응답과 테스트 응답으로 검증한다. 요청 지연 중 로딩 안내, `[]`일 때 빈 목록, `403` 또는 오프라인 상태에서 오류 안내, 정상 연결로 복구한 뒤 재시도를 확인한다.
 3. **폼**은 전체 빈 값, 공백만 입력, 잘못된 이메일, 수정 후 정상 제출 순으로 확인한다. 오류는 해당 필드에 표시되고, 정상 제출 시 페이지 이동 없이 성공 문구가 나타나야 한다.
-4. **배포**는 GitHub에 빈 저장소를 만들어 `git remote add origin <저장소 URL>`로 연결한 뒤 `git push -u origin main`으로 진행한다. GitHub의 **Settings → Pages → Deploy from a branch**에서 `main`과 `/(root)`를 선택한다. 배포 주소에서 이미지, CSS, JS가 로드되는지와 주요 기능을 다시 확인한다. [GitHub Pages 배포 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+4. **배포**는 구현 내용을 커밋하여 연결된 `origin/main`으로 `git push`한 뒤 진행한다. GitHub의 **Settings → Pages → Deploy from a branch**에서 `main`과 `/(root)`를 선택한다. 배포 주소에서 이미지, CSS, JS가 로드되는지와 주요 기능을 다시 확인한다. [GitHub Pages 배포 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 5. **제출**은 GitHub 저장소 URL, 실제 Pages URL, 데스크톱·모바일·다크 모드 캡처 3장으로 마무리한다. `README.md`에 프로젝트 설명, 사용 기술, 로컬 실행 방법, 배포 링크, 스크린샷, 스크롤 기준값 `60px`·`300px`와 `threshold: 0.2`를 기록한다. 시맨틱 태그와 Flexbox·Grid 선택 이유, 테마·API·폼에서 이벤트가 화면까지 이어지는 흐름을 짧게 설명한다.
 
 필수 기능 검증을 마친 뒤 언어별 프로젝트 필터(`filter`), Hero 타이핑 효과, 시스템 테마 감지, 실제 폼 전송을 보너스 과제로 검토한다.
