@@ -1,24 +1,29 @@
 :root {
   color-scheme: light;
+  /* 콘텐츠 표면, 본문과 보조 글자의 기본 색상 */
   --background: #ffffff;
   --surface: #f6f8fb;
   --surface-raised: #ffffff;
   --text: #192e43;
   --muted: #5c6d7f;
+  /* 버튼과 링크의 강조 색상 및 그 위에 놓이는 글자 색상 */
   --primary: #0769ac;
   --primary-hover: #06578f;
   --primary-tint: #eaf3fa;
   --on-primary: #ffffff;
+  /* 테두리, 내비게이션, Hero와 HARU 브랜드 영역 */
   --line: #dce4ed;
   --nav-background: rgb(255 255 255 / 96%);
   --nav-scrolled: #f0f5fa;
   --hero-background: #f6f8fb;
   --brand-dark: #142e49;
   --brand-light: #b8d9f2;
+  /* 검증 결과, 그림자와 공통 모서리 */
   --danger: #b22c3d;
   --success: #216a4c;
   --shadow: 0 12px 36px rgb(24 47 71 / 6%);
   --radius: 0.75rem;
+  /* 본문 폰트와 재사용하는 간격. 테마가 바뀌어도 이 값은 상속한다. */
   --font-body: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -30,6 +35,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
+  /* 같은 의미의 색상 변수만 재정의하여 기존 레이아웃에 다크 테마를 적용한다. */
   --background: #111e2d;
   --surface: #162536;
   --surface-raised: #1b2c3f;
@@ -650,6 +656,37 @@ section {
 
 .text-link:hover {
   text-decoration: underline;
+}
+
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.project-filter {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.4rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--surface-raised);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  transition: color 180ms, background-color 180ms, border-color 180ms;
+}
+
+.project-filter:hover,
+.project-filter[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+  color: var(--primary);
+}
+
+.project-filter[aria-pressed="true"] {
+  font-weight: 700;
 }
 
 .projects-feedback {

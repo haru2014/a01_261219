@@ -10,6 +10,7 @@ const themeButton = document.querySelector('#theme-toggle');
 const themeLabel = document.querySelector('#theme-label');
 const topButton = document.querySelector('#scroll-top');
 const projectList = document.querySelector('#project-list');
+const projectFilters = document.querySelector('#project-filters');
 const projectStatus = document.querySelector('#projects-status');
 const retryButton = document.querySelector('#projects-retry');
 const form = document.querySelector('#contact-form');
@@ -26,10 +27,12 @@ const readTheme = () => {
   }
 };
 
+// 이벤트가 현재 값을 갱신하고, 렌더링 함수는 이 상태를 읽어 화면을 맞춘다.
+// 입력한 문자열은 폼 요소에 두고, 검증에 필요한 판단 값은 state.form에 모은다.
 const state = {
   theme: readTheme(),
   menuOpen: false,
-  projects: { status: 'idle', items: [], error: '' },
+  projects: { status: 'idle', items: [], error: '', selectedLanguage: 'all' },
   form: { submitted: false, touched: new Set(), errors: {}, success: false },
 };
 
@@ -81,9 +84,45 @@ const escapeHtml = value => {
   return escapedText.innerHTML;
 };
 
+const projectLanguage = repository => repository.language || '언어 미지정';
+
+const renderProjectFilters = () => {
+  const { status, items, selectedLanguage } = state.projects;
+  projectFilters.hidden = status !== 'success' || items.length === 0;
+  if (projectFilters.hidden) {
+    projectFilters.replaceChildren();
+    return;
+  }
+
+  // 목록을 새로 받았을 때 버튼을 만들고, 선택 시에는 기존 버튼과 포커스를 유지한다.
+  if (projectFilters.childElementCount === 0) {
+    const languages = Array.from(new Set(items.map(projectLanguage)));
+    languages.sort((first, second) => first.localeCompare(second, 'ko'));
+    languages.unshift('all');
+    const buttons = document.createDocumentFragment();
+    languages.forEach(language => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'project-filter';
+      button.dataset.language = language;
+      button.textContent = language === 'all' ? '전체' : language;
+      buttons.append(button);
+    });
+    projectFilters.append(buttons);
+  }
+
+  projectFilters.querySelectorAll('button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.language === selectedLanguage));
+  });
+};
+
 const renderProjects = () => {
-  const { status, items, error } = state.projects;
+  const { status, items, error, selectedLanguage } = state.projects;
+  const visibleItems = items.filter(repository =>
+    selectedLanguage === 'all' || projectLanguage(repository) === selectedLanguage
+  );
   const isLoading = status === 'loading';
+  renderProjectFilters();
   projectStatus.classList.toggle('is-loading', isLoading);
   projectList.setAttribute('aria-busy', String(isLoading));
   projectList.hidden = status !== 'success';
@@ -97,7 +136,10 @@ const renderProjects = () => {
   } else if (status === 'error') {
     projectStatus.textContent = error;
   } else if (status === 'success') {
-    projectStatus.textContent = `공개 저장소 ${items.length}개`;
+    projectStatus.textContent = selectedLanguage === 'all'
+      ? `공개 저장소 ${items.length}개`
+      : `전체 ${items.length}개 중 ${selectedLanguage} 저장소 ${visibleItems.length}개`;
+    if (visibleItems.length === 0) projectStatus.textContent = '선택한 언어의 프로젝트가 없습니다.';
   }
 
   if (status !== 'success') {
@@ -105,7 +147,7 @@ const renderProjects = () => {
     return;
   }
 
-  projectList.innerHTML = items.map(repository => {
+  projectList.innerHTML = visibleItems.map(repository => {
     const { name, description, language, stargazers_count: stars } = repository;
     const link = `https://github.com/${githubUsername}/${encodeURIComponent(name)}`;
     const starCount = Number.isFinite(stars) ? stars : 0;
@@ -130,7 +172,7 @@ const nextPageUrl = linkHeader => {
 
 const loadProjects = async () => {
   if (state.projects.status === 'loading') return;
-  state.projects = { status: 'loading', items: [], error: '' };
+  state.projects = { status: 'loading', items: [], error: '', selectedLanguage: 'all' };
   renderProjects();
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 12000);
@@ -154,13 +196,15 @@ const loadProjects = async () => {
       items.push(...page);
       url = nextPageUrl(response.headers.get('link'));
     }
-    state.projects = { status: items.length ? 'success' : 'empty', items, error: '' };
+    state.projects = {
+      status: items.length ? 'success' : 'empty', items, error: '', selectedLanguage: 'all',
+    };
   } catch (error) {
     const message = error.name === 'AbortError'
       ? '프로젝트를 불러올 수 없습니다. 응답이 지연되어 다시 시도해 주세요.'
       : '프로젝트를 불러올 수 없습니다. 연결을 확인한 후 다시 시도해 주세요.';
     state.projects = {
-      status: 'error', items: [],
+      status: 'error', items: [], selectedLanguage: 'all',
       error: error.message.startsWith('프로젝트를') ? error.message : message,
     };
   } finally {
@@ -249,6 +293,13 @@ topButton.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 });
 retryButton.addEventListener('click', loadProjects);
+// 부모에 한 번 등록하는 이벤트 위임으로 나중에 생성한 필터 버튼도 처리한다.
+projectFilters.addEventListener('click', event => {
+  const button = event.target.closest('button[data-language]');
+  if (!button || !projectFilters.contains(button)) return;
+  state.projects.selectedLanguage = button.dataset.language;
+  renderProjects();
+});
 
 renderTheme();
 renderMenu();
