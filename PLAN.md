@@ -2,14 +2,25 @@
 
 [미션 개요](a01_미션_개요.txt)를 기준으로 순수 HTML, CSS, JavaScript로 반응형 자기소개 사이트를 만들고 GitHub Pages에 배포한다. 각 기능은 **이벤트 → 상태 변경 → 화면 업데이트**가 코드에서 드러나도록 작성한다. 현재 폴더 `a01_261219`를 로컬 Git 저장소 루트로 사용한다.
 
+## 수행 결과
+
+- [x] 조현정의 강의 경력, 학회 활동, 공저, 사진과 명함을 반영한 시맨틱 페이지
+- [x] 네이비·블루·밝은 회색을 사용한 모바일 우선 레이아웃과 다크 모드
+- [x] 모바일 메뉴, 부드러운 이동, 스크롤 효과, 상단 이동과 테마 저장
+- [x] GitHub 공개 저장소의 로딩·성공·빈 목록·오류 및 재시도
+- [x] 이름·이메일·메시지의 필드별 검증과 입력 확인 안내
+- [x] GitHub Pages 배포, 공개 주소 검증, README와 화면 캡처 3장
+
+Chrome에서 `375`, `767`, `768`, `1023`, `1024`, `1440px` 레이아웃과 주요 동작을 확인했다. 실제 API에서 공개 저장소 17개를 불러왔고, 테스트 응답으로 지연·빈 목록·403·네트워크 오류·재시도·페이지네이션을 확인했다. 배포된 HTML·CSS·JavaScript가 작업본과 일치하며, 공개 주소에서도 메뉴·테마 저장·폼 검증·이미지 로드를 확인했다. [완성된 포트폴리오](https://haru2014.github.io/a01_261219/)
+
 ## 구현 전 준비
 
 | 항목 | 확인한 상태와 필요한 작업 |
 | --- | --- |
 | Git과 GitHub | 로컬 `main`이 `origin/main`을 추적하고 원격 주소는 `haru2014/a01_261219`로 설정되어 있다. |
-| 개발 도구 | VS Code와 Chrome 설치를 확인했다. VS Code 기본 확장 목록을 기준으로 Live Server(`ritwickdey.LiveServer`) 설치가 남아 있다. 첫 `index.html`을 만들면 Live Server로 열어 Chrome에서 미리 본다. [Live Server 확장](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) |
-| GitHub 프로젝트 | `haru2014`가 보여주려는 본인 계정이면 그 아이디를 Projects API 요청과 Footer 프로필 링크에 사용한다. 정상 목록을 확인할 때 이 계정의 공개 저장소를 사용한다. [GitHub 사용자 저장소 API](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user) |
-| 배포 권한 | 배포 단계에서 해당 저장소의 Pages 설정 권한과 공개 범위를 확인한다. GitHub Free에서 Pages를 배포할 때는 공개 저장소가 필요하다. [GitHub Pages 지원 요금제](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) |
+| 개발 도구 | VS Code와 Chrome 설치를 확인하고 Live Server(`ritwickdey.LiveServer`)를 설치했다. `index.html`을 Live Server로 열어 로컬에서 실행한다. [Live Server 확장](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) |
+| GitHub 프로젝트 | `haru2014`를 Projects API 요청과 Footer 프로필 링크에 사용한다. 실제 공개 저장소 목록으로 동작을 확인했다. [GitHub 사용자 저장소 API](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user) |
+| 배포 권한 | 공개 저장소의 Pages 관리 권한을 확인하고 `main` 브랜치의 루트로 배포했다. [GitHub Pages 배포 설정](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) |
 
 화면에 넣을 자료는 아래 항목을 준비한다. 화면 골격은 임시 문구와 이미지로 시작하고 공개 전에 실제 자료로 교체할 수 있다.
 
